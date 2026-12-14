@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Customer Support Chat</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="app-shell">
+    <section class="chat-card" aria-label="Customer Support Chatbot">
+      <header class="chat-header">
+        <div class="header-brand">
+          <div class="bot-avatar" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 8V4H8" />
+              <rect width="16" height="12" x="4" y="8" rx="2" />
+              <path d="M2 14h2" />
+              <path d="M20 14h2" />
+              <path d="M15 13v2" />
+              <path d="M9 13v2" />
+            </svg>
+          </div>
+          <div class="header-info">
+            <h1 class="header-title">Customer Support</h1>
+            <p class="header-status">
+              <span class="status-dot" aria-hidden="true"></span>
+              Online &middot; Typically replies instantly
+            </p>
+          </div>
+        </div>
+        <div class="header-actions">
+          <div id="customer-badge" class="customer-badge" hidden aria-live="polite"></div>
+          <button id="reset-btn" class="reset-btn" type="button" title="Start a new conversation" aria-label="Start a new conversation">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
+              <path d="M3 3v5h5" />
+            </svg>
+            <span>New Chat</span>
+          </button>
+        </div>
+      </header>
+
+      <div id="chat-messages" class="chat-messages" role="log" aria-live="polite" aria-label="Chat messages"></div>
+
+      <div id="quick-replies" class="quick-replies" aria-label="Suggested topics">
+        <button type="button" class="quick-chip" data-message="Our services">Services</button>
+        <button type="button" class="quick-chip" data-message="Pricing details">Pricing</button>
+        <button type="button" class="quick-chip" data-message="Contact information">Contact</button>
+      </div>
+
+      <form id="chat-form" class="chat-input-bar" autocomplete="off">
+        <label for="message-input" class="sr-only">Type your message</label>
+        <input
+          id="message-input"
+          class="message-input"
+          type="text"
+          name="message"
+          placeholder="Type your message here..."
+          maxlength="500"
+          required
+        />
+        <button id="send-btn" class="send-btn" type="submit" aria-label="Send message">
+          <span>Send</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m22 2-7 20-4-9-9-4Z" />
+            <path d="M22 2 11 13" />
+          </svg>
+        </button>
+      </form>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
